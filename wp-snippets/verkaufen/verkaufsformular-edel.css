@@ -1,0 +1,361 @@
+/* ==========================================================================
+   RÜB Verkaufsassistent – "Edel"-Design (Navy & Gold)
+   Seite: /rueb-verkaufen/  ·  Formular #hub-wrapper.rueb-sa
+   Einbinden: WordPress > Enfold > Allgemeines Styling > Quick CSS
+              (oder Customizer > Zusätzliches CSS). Überschreibt nur das
+              Verkaufsformular, keine anderen Seitenbereiche.
+   ========================================================================== */
+
+body.rueb-r9 #hub-wrapper.rueb-sa {
+  --e-navy-900: #0b1f36;
+  --e-navy-800: #0f2742;
+  --e-navy-700: #163556;
+  --e-gold: #c6a86b;
+  --e-gold-soft: #d9c294;
+  --e-gold-deep: #a58a55;
+  --e-ivory: #f4efe4;
+  --e-text: #e9e4d8;
+  --e-muted: #a9b4c2;
+  --e-line: rgba(198, 168, 107, .22);
+  --e-card: rgba(255, 255, 255, .035);
+  --e-card-hover: rgba(198, 168, 107, .08);
+
+  max-width: 1280px;
+  border: 1px solid rgba(198, 168, 107, .35);
+  border-radius: 28px;
+  background: var(--e-navy-800);
+  color: var(--e-text);
+  box-shadow: 0 30px 80px rgba(11, 31, 54, .28), 0 0 0 6px rgba(198, 168, 107, .06);
+}
+
+/* Bildspalte: feine Goldkante + etwas tieferer Verlauf */
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-image {
+  position: relative;
+  border-right: 1px solid rgba(198, 168, 107, .35);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(11, 31, 54, 0) 35%, rgba(11, 31, 54, .85) 100%);
+  pointer-events: none;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-image > div { position: relative; z-index: 1; }
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-image h2 {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  color: #fff;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-image h2::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 1px;
+  margin: 18px 0 0;
+  background: var(--e-gold);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-image p { color: #e6dcc6; }
+
+/* Formularspalte: dunkles Navy mit dezentem Lichtverlauf */
+body.rueb-r9 #hub-wrapper.rueb-sa .hub {
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(198, 168, 107, .10), transparent 60%),
+    linear-gradient(180deg, var(--e-navy-700) 0%, var(--e-navy-800) 45%, var(--e-navy-900) 100%);
+  color: var(--e-text);
+}
+
+/* Fortschritt */
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-progress { gap: 8px; margin-bottom: 30px !important; }
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-progress li {
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, .10);
+  border-radius: 999px;
+  padding: 8px 12px 8px 8px;
+  color: var(--e-muted);
+  font: 600 12px/1.3 "Open Sans", system-ui, sans-serif;
+  letter-spacing: .02em;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-progress li::before {
+  background: rgba(255, 255, 255, .06);
+  color: var(--e-gold-soft);
+  border: 1px solid rgba(198, 168, 107, .35);
+  box-sizing: border-box;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-progress li[aria-current] {
+  background: linear-gradient(135deg, rgba(198, 168, 107, .22), rgba(198, 168, 107, .08));
+  border-color: var(--e-gold);
+  color: #fff;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-progress li[aria-current]::before {
+  background: var(--e-gold);
+  color: var(--e-navy-900);
+  border-color: var(--e-gold);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-progress li[data-done] { color: var(--e-text); border-color: rgba(198, 168, 107, .35); }
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-progress li[data-done]::before { background: rgba(198, 168, 107, .2); color: var(--e-gold-soft); }
+
+/* Überschrift + Hinweis */
+body.rueb-r9 #hub-wrapper.rueb-sa #property-heading {
+  font-family: "Cormorant Garamond", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(30px, 3.2vw, 46px);
+  letter-spacing: -.01em;
+  color: #fff;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-step-hint { color: var(--e-muted); font-size: 15px; }
+
+/* Schritt-Karten: keine weißen Kästen mehr */
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-step:not([hidden]),
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-contact:not([hidden]) {
+  background: rgba(255, 255, 255, .025);
+  border: 1px solid var(--e-line);
+  border-radius: 20px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .04);
+  color: var(--e-text);
+}
+
+/* Überschriften der Gruppen */
+body.rueb-r9 #hub-wrapper.rueb-sa legend,
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option-group legend,
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-appointment legend,
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks legend {
+  font: 600 11px/1.4 "Open Sans", system-ui, sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--e-gold);
+  margin: 0 0 14px;
+  padding: 0;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option-group { margin-top: 26px; }
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  border: 0;
+  padding: 0;
+  margin: 0 0 18px;
+}
+
+/* Auswahl-Kacheln */
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option,
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles button {
+  min-height: 68px;
+  background: var(--e-card);
+  color: var(--e-text);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  padding: 14px 16px;
+  box-shadow: none;
+  font: 500 15px/1.35 "Open Sans", system-ui, sans-serif;
+  transition: background .2s ease, border-color .2s ease, transform .2s ease;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option:hover,
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles button:hover {
+  background: var(--e-card-hover);
+  border-color: rgba(198, 168, 107, .55);
+  transform: translateY(-1px);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option[aria-pressed=true],
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles button[aria-pressed=true] {
+  background: linear-gradient(135deg, rgba(198, 168, 107, .26), rgba(198, 168, 107, .10));
+  border: 1px solid var(--e-gold);
+  box-shadow: 0 0 0 1px var(--e-gold) inset, 0 10px 24px rgba(0, 0, 0, .22);
+  padding: 14px 16px;
+  color: #fff;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option strong { font-weight: 600; color: inherit; }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option-copy small { color: var(--e-muted); }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option svg,
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles svg {
+  width: 26px; height: 26px; flex: none;
+  fill: none; stroke: var(--e-gold); stroke-width: 1.4;
+  stroke-linecap: round; stroke-linejoin: round;
+}
+
+/* "Wobei dürfen wir Sie unterstützen?" */
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks { margin-top: 26px; gap: 10px; }
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--e-card);
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 14px;
+  padding: 15px 16px;
+  color: var(--e-text);
+  font-size: 15px;
+  cursor: pointer;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks label:hover { background: var(--e-card-hover); border-color: rgba(198, 168, 107, .55); }
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks label:has(:checked) {
+  background: linear-gradient(135deg, rgba(198, 168, 107, .24), rgba(198, 168, 107, .08));
+  border-color: var(--e-gold);
+  outline: 1px solid var(--e-gold);
+  color: #fff;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks input[type=checkbox] {
+  position: static;
+  order: 2;
+  margin-left: auto;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa input[type=checkbox] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  border: 1px solid rgba(198, 168, 107, .7);
+  border-radius: 6px;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa input[type=checkbox]:checked {
+  background: var(--e-gold);
+  border-color: var(--e-gold);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa input[type=checkbox]:checked::after {
+  content: "";
+  width: 5px; height: 10px;
+  border: solid var(--e-navy-900);
+  border-width: 0 2px 2px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* Eingabefelder */
+body.rueb-r9 #hub-wrapper.rueb-sa label { color: var(--e-text); font-size: 14px; }
+body.rueb-r9 #hub-wrapper.rueb-sa input:not([type=checkbox]):not([type=radio]):not([type=file]),
+body.rueb-r9 #hub-wrapper.rueb-sa select,
+body.rueb-r9 #hub-wrapper.rueb-sa textarea {
+  background: rgba(11, 31, 54, .55);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px !important;
+  margin-top: 6px;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa input::placeholder,
+body.rueb-r9 #hub-wrapper.rueb-sa textarea::placeholder { color: #7f8ea1; }
+body.rueb-r9 #hub-wrapper.rueb-sa input:focus,
+body.rueb-r9 #hub-wrapper.rueb-sa select:focus,
+body.rueb-r9 #hub-wrapper.rueb-sa textarea:focus {
+  border-color: var(--e-gold);
+  box-shadow: 0 0 0 3px rgba(198, 168, 107, .18);
+  outline: none;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa select option { background: var(--e-navy-800); color: #fff; }
+body.rueb-r9 #hub-wrapper.rueb-sa input:disabled,
+body.rueb-r9 #hub-wrapper.rueb-sa select:disabled { opacity: .45; }
+
+/* Zähler (Zimmer, Bäder …) */
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-counter {
+  border: 1px solid rgba(255, 255, 255, .16);
+  border-radius: 12px;
+  background: rgba(11, 31, 54, .55);
+  margin-top: 6px;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-counter input { background: transparent !important; margin: 0 !important; box-shadow: none !important; }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-counter button {
+  background: rgba(198, 168, 107, .12) !important;
+  color: var(--e-gold-soft) !important;
+}
+
+/* Zusammenfassung, Hinweise, Bearbeiten-Buttons */
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-summary,
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-summary {
+  background: rgba(255, 255, 255, .04);
+  color: var(--e-text);
+  border: 1px solid var(--e-line);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-summary dt { color: var(--e-gold); }
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-summary dd { color: #fff; }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-edit {
+  background: transparent !important;
+  color: var(--e-gold-soft) !important;
+  border: 1px solid rgba(198, 168, 107, .5) !important;
+  border-radius: 999px;
+  text-decoration: none;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-edit:hover { background: rgba(198, 168, 107, .12) !important; }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-note,
+body.rueb-r9 #hub-wrapper.rueb-sa small,
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-contact p { color: var(--e-muted); }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-handoff,
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-transfer-note {
+  background: rgba(198, 168, 107, .07);
+  border: 1px solid var(--e-line);
+  border-left: 3px solid var(--e-gold);
+  color: var(--e-text);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa a { color: var(--e-gold-soft); }
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-kw-upload {
+  background: rgba(255, 255, 255, .03);
+  border: 1px dashed rgba(198, 168, 107, .5);
+  color: var(--e-text);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-kw-chip {
+  background: transparent;
+  color: var(--e-gold-soft);
+  border: 1px solid rgba(198, 168, 107, .5);
+  border-radius: 999px;
+  padding: 10px 16px;
+  cursor: pointer;
+}
+/* Die eingebettete Karte bleibt hell, steht aber als edle Karte im Navy-Rahmen */
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-ks {
+  background: var(--e-ivory);
+  color: #112e4f;
+  border-radius: 16px;
+  border: 1px solid rgba(198, 168, 107, .5);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-ks label,
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-ks p,
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-ks h3 { color: #112e4f; }
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-ks a { color: #846a37; }
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-ks input:not([type=checkbox]) { background: #fff; color: #112e4f; border-color: #d8ccb2; }
+
+/* Navigation */
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-actions {
+  margin-top: 28px;
+  padding-top: 22px;
+  border-top: 1px solid var(--e-line);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-actions button {
+  background: linear-gradient(135deg, #d9c294 0%, #c6a86b 55%, #a58a55 100%);
+  color: var(--e-navy-900);
+  border: 0;
+  border-radius: 999px !important;
+  padding: 13px 30px;
+  font: 700 14px/1.2 "Open Sans", system-ui, sans-serif;
+  letter-spacing: .04em;
+  box-shadow: 0 10px 24px rgba(198, 168, 107, .25);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-actions button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(198, 168, 107, .35);
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .selling-actions button:first-child {
+  background: transparent;
+  color: var(--e-gold-soft);
+  box-shadow: none;
+  padding-left: 0;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa [role=status]:not(:empty) { color: var(--e-gold-soft); }
+
+/* Fokus gut sichtbar */
+body.rueb-r9 #hub-wrapper.rueb-sa button:focus-visible,
+body.rueb-r9 #hub-wrapper.rueb-sa input:focus-visible,
+body.rueb-r9 #hub-wrapper.rueb-sa select:focus-visible,
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks label:focus-within {
+  outline: 2px solid var(--e-gold-soft) !important;
+  outline-offset: 3px;
+}
+
+@media (max-width: 520px) {
+  body.rueb-r9 #hub-wrapper.rueb-sa .selling-progress li { font-size: 11px; }
+  body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks { grid-template-columns: 1fr; }
+  body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles button { gap: 8px; padding: 12px 10px !important; font-size: 13px !important; hyphens: auto; -webkit-hyphens: auto; }
+  body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles svg { width: 22px; height: 22px; }
+}
