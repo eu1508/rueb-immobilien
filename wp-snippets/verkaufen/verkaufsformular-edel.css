@@ -359,3 +359,50 @@ body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks label:focus-within {
   body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles button { gap: 8px; padding: 12px 10px !important; font-size: 13px !important; hyphens: auto; -webkit-hyphens: auto; }
   body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles svg { width: 22px; height: 22px; }
 }
+
+/* --- Kompakte, einheitliche Auswahl (v2): kleinere, schmalere Kacheln in einem Raster --- */
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles,
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option-grid,
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)) !important;
+  gap: 8px;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks legend { grid-column: 1 / -1; }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option,
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles button,
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option[aria-pressed=true],
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles button[aria-pressed=true],
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks label {
+  min-height: 44px !important;
+  padding: 9px 12px !important;
+  gap: 9px;
+  border-radius: 10px;
+  font-size: 13.5px !important;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option strong { font-weight: 500; }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option svg,
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles svg { width: 18px !important; height: 18px !important; }
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks input[type=checkbox] { width: 16px; height: 16px; border-radius: 4px; }
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks input[type=checkbox]:checked::after { width: 4px; height: 8px; }
+body.rueb-r9 #hub-wrapper.rueb-sa .sa-option-group,
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks { margin-top: 20px; }
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles { margin-bottom: 14px; }
+body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-step:not([hidden]) { padding: 20px 22px; }
+@media (max-width: 520px) {
+  body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles,
+  body.rueb-r9 #hub-wrapper.rueb-sa .sa-option-grid,
+  body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+}
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks { grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)) !important; }
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks label { font-weight: 400 !important; line-height: 1.3; }
+body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks label { box-sizing: border-box; }
+@media (max-width: 520px) {
+  body.rueb-r9 #hub-wrapper.rueb-sa .sa-option,
+  body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles button { padding: 8px 9px !important; gap: 7px; font-size: 12.5px !important; hyphens: auto; -webkit-hyphens: auto; }
+  body.rueb-r9 #hub-wrapper.rueb-sa .sa-option svg,
+  body.rueb-r9 #hub-wrapper.rueb-sa .rueb-sale-tiles svg { width: 16px !important; height: 16px !important; }
+  body.rueb-r9 #hub-wrapper.rueb-sa .ru-picks { grid-template-columns: 1fr !important; }
+}
