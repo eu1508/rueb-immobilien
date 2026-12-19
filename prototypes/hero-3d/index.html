@@ -2,7 +2,8 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1d33">
 <title>RÜB Altbau-Hero 3D-Prototyp</title>
 <meta name="claude:search" content="Klickbarer Prototyp einer Immobilien-Startseite mit scrollgesteuerter 3D-Szene: Ein Altbau wird beim Scrollen geröntgt, bekommt neue Leitungen, eine gedämmte Fassade, große Fenster, Solardach, Wintergarten und Balkon. Zu jeder Etappe erscheinen die passenden Handwerkspartner. Navy, Gold und Silbergrau.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -14,12 +15,14 @@
 html{scroll-padding-top:80px}
 body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 "Open Sans",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
+a,button,input{touch-action:manipulation;-webkit-tap-highlight-color:rgba(198,168,107,.25)}
+section[id]{scroll-margin-top:80px}
 h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:50;background:var(--gold);color:var(--deep);padding:10px 14px}
 :focus-visible{outline:2px solid var(--gold2);outline-offset:3px}
 
 /* Kopf */
-header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:14px clamp(16px,4vw,48px);background:linear-gradient(var(--deep) 30%,transparent);}
+header{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;padding:max(14px,env(safe-area-inset-top)) max(clamp(16px,4vw,48px),env(safe-area-inset-right)) 14px max(clamp(16px,4vw,48px),env(safe-area-inset-left));background:linear-gradient(var(--deep) 30%,transparent);}
 .brand{display:flex;align-items:baseline;gap:8px;text-decoration:none;white-space:nowrap}
 .brand b{font:600 30px/1 "Cormorant Garamond",serif;letter-spacing:.02em;color:var(--gold2)}
 .brand span{font-size:13px;color:var(--mute)}
@@ -59,7 +62,7 @@ canvas#gl.on{opacity:1}
 .rail button.on::before{background:var(--gold);box-shadow:0 0 0 4px rgba(198,168,107,.25)}
 .rail button:focus-visible{outline:2px solid var(--gold2)}
 .meter{position:absolute;right:clamp(14px,3vw,40px);bottom:28px;z-index:3;text-align:right;font-size:13px;color:var(--mute)}
-.meter strong{display:block;font:600 34px/1 "Cormorant Garamond",serif;color:var(--gold2)}
+.meter strong{font-variant-numeric:tabular-nums;display:block;font:600 34px/1 "Cormorant Garamond",serif;color:var(--gold2)}
 .hint{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);font-size:13px;color:var(--mute);z-index:3;transition:opacity .5s}
 .pause{position:absolute;left:clamp(16px,6vw,96px);bottom:24px;z-index:3;background:none;border:1px solid rgba(201,206,214,.3);color:var(--mute);min-height:44px;padding:0 14px;font:13px "Open Sans",sans-serif;cursor:pointer}
 @media(max-width:760px){
@@ -83,11 +86,12 @@ section.band{padding:clamp(72px,10vw,140px) clamp(16px,6vw,96px)}
 
 .tools{background:var(--navy2)}
 .index{border-top:1px solid rgba(201,206,214,.2)}
-.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(201,206,214,.2);text-decoration:none;transition:background .3s,padding .3s}
+.row{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) auto;gap:24px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(201,206,214,.2);text-decoration:none;transition:background-color .3s}
+.row span{transition:transform .3s}.row:hover span,.row:focus-visible span{transform:translateX(6px)}
 .row h3{font-size:clamp(24px,2.4vw,32px)}
 .row p{margin:0;color:var(--mute)}
 .row span{color:var(--gold2);font-size:14px;white-space:nowrap}
-.row:hover{background:rgba(198,168,107,.06);padding-inline:14px}
+.row:hover{background:rgba(198,168,107,.07)}
 @media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);gap:6px}}
 
 .path{background:var(--mist);color:#14243a}
@@ -112,6 +116,7 @@ section.band{padding:clamp(72px,10vw,140px) clamp(16px,6vw,96px)}
 form.quick{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 form.quick input{flex:1 1 240px;min-height:48px;padding:0 16px;font:16px "Open Sans",sans-serif;background:transparent;color:var(--ink);border:1px solid rgba(201,206,214,.35);border-radius:2px}
 form.quick input::placeholder{color:#8794a6}
+form.quick input[aria-invalid=true]{border-color:#e0a26b}
 .ok{width:100%;margin:6px 0 0;color:var(--gold2);font-size:15px;min-height:1.5em}
 @media(max-width:820px){.cgrid{grid-template-columns:minmax(0,1fr)}.facts{border-left:0;padding-left:0;border-top:1px solid rgba(198,168,107,.4);padding-top:28px}}
 
@@ -129,19 +134,20 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
 .partners a:hover{color:var(--gold2)}
 #tags{position:absolute;inset:0;pointer-events:none;z-index:2}
 .tag{position:absolute;left:0;top:0;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--ink);white-space:nowrap;opacity:0;transition:opacity .4s;will-change:transform}
+.tag.flip{flex-direction:row-reverse}.tag.flip b{border-left:0;border-right:1px solid var(--gold)}
 .tag i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 5px rgba(198,168,107,.22);flex:none}
 .tag b{font-weight:600;background:rgba(10,29,51,.72);padding:5px 10px;border-left:1px solid var(--gold)}
 .meter span{display:block}
 .meter strong{margin:6px 0 2px}
 #stage{height:620vh}
-@media(max-width:760px){.tag{font-size:12px}.tag b{padding:4px 8px}.partners{margin-bottom:16px}.scene p.where{margin-bottom:8px}}
+@media(max-width:760px){.rail button,.partners a{min-height:44px;display:inline-flex;align-items:center}.tag{font-size:12px}.tag b{padding:4px 8px}.partners{margin-bottom:16px}.scene p.where{margin-bottom:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}.hint{display:none}}
 </style>
 </head>
 <body>
 <a class="skip" href="#inhalt">Zum Inhalt</a>
 <header id="top">
-  <a class="brand" href="#top" aria-label="RÜB Immobilien, nach oben"><b>RÜB</b><span>Immobilien</span></a>
+  <a class="brand" href="#top" aria-label="RÜB Immobilien, nach oben"><b translate="no">RÜB</b><span>Immobilien</span></a>
   <nav class="main" aria-label="Hauptnavigation">
     <a href="https://rueb-immobilien.com/rueb-immobilienbewertung/">Bewerten</a>
     <a href="https://rueb-immobilien.com/rueb-verkaufen/">Verkaufen</a>
@@ -150,7 +156,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
     <a href="https://rueb-immobilien.com/rueb-objektpass/">Verwalten</a>
     <a href="https://rueb-immobilien.com/rueb-sanierung/">Sanieren</a>
   </nav>
-  <a class="tel" href="tel:+4917657838819">0176 / 578 388 19</a>
+  <a class="tel" href="tel:+4917657838819">0176&nbsp;/&nbsp;578&nbsp;388&nbsp;19</a>
   <a class="btn" href="https://rueb-immobilien.com/rueb-online-termin/">Termin vereinbaren</a>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="top">Menü</button>
 </header>
@@ -197,7 +203,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
         <h2>Und zum Garten hin ein Wintergarten.</h2>
         <p>Ein Glasanbau, oben ein Balkon. Die Statik von damals, das Wohngefühl von heute. Wir stimmen die Gewerke aufeinander ab, damit Sie nur einen Ansprechpartner haben.</p>
         <ul class="partners" aria-label="Partner in dieser Phase"><li><a href="https://rueb-immobilien.com/rueb-rund-ums-haus/handwerker/schreiner-tischler/">Schreiner</a></li><li><a href="https://rueb-immobilien.com/rueb-rund-ums-haus/handwerker/garten-landschaftsbau/">Garten</a></li></ul>
-        <div class="acts"><a class="btn" href="https://rueb-immobilien.com/rueb-rund-ums-haus/handwerker/">Sanierung planen</a><button class="btn ghost" id="before" type="button">Vorher zeigen</button></div>
+        <div class="acts"><a class="btn" href="https://rueb-immobilien.com/rueb-rund-ums-haus/handwerker/">Sanierung planen</a><button class="btn ghost" id="before" type="button" aria-pressed="false">Vorher zeigen</button></div>
       </div>
     </div>
 
@@ -208,7 +214,7 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
       <button data-go="3">Hülle</button>
       <button data-go="4">Anbau</button>
     </div>
-    <div class="meter" aria-live="off"><span>Energiebedarf, Beispielhaus</span><strong id="m">245</strong><span id="ml">kWh/m² im Jahr · Klasse G</span></div>
+    <div class="meter" aria-live="off"><span>Energiebedarf, Beispielhaus</span><strong id="m">245</strong><span id="ml">kWh/m² im Jahr · Klasse&nbsp;G</span></div>
     <button class="pause" id="pause" type="button" aria-pressed="false">Bewegung anhalten</button>
     <div class="hint" id="hint">Scrollen Sie, und das Haus wird modernisiert</div>
   </div>
@@ -255,14 +261,14 @@ footer a{text-decoration:none}footer a:hover{color:var(--gold2)}
       <p>Hinterlassen Sie Ihre Telefonnummer oder E-Mail-Adresse. Eugen Rüb ruft Sie zurück und sagt Ihnen ehrlich, ob sich der Kauf rechnet.</p>
       <form class="quick" id="quick" novalidate>
         <label for="reply" class="skip">Telefon oder E-Mail</label>
-        <input id="reply" name="reply" autocomplete="email" placeholder="Telefon oder E-Mail" maxlength="160">
+        <input id="reply" name="reply" type="text" autocomplete="email" spellcheck="false" placeholder="z.&nbsp;B. 0176 123 456 78 oder name@mail.de" maxlength="160" aria-describedby="ok">
         <button class="btn" type="submit">Rückruf anfordern</button>
         <p class="ok" id="ok" role="status"></p>
       </form>
     </div>
     <div class="facts">
       <div><strong>Kaulbachstraße 51</strong>Pforzheim</div>
-      <div><strong>0176 / 578 388 19</strong>Mo bis Fr, auch abends nach Absprache</div>
+      <div><strong>0176&nbsp;/&nbsp;578&nbsp;388&nbsp;19</strong>Mo bis Fr, auch abends nach Absprache</div>
       <div><strong>Online-Termin</strong><a href="https://rueb-immobilien.com/rueb-online-termin/">Freien Termin wählen →</a></div>
     </div>
   </div>
@@ -285,7 +291,9 @@ const head = $('#top'), menu = $('#menu');
 menu.addEventListener('click', () => { const o = head.classList.toggle('open'); menu.setAttribute('aria-expanded', o); });
 $('#quick').addEventListener('submit', e => {
   e.preventDefault();
-  $('#ok').textContent = $('#reply').value.trim() ? 'Vorschau: Hier würde Ihre Anfrage an das RÜB-Team gehen. Es wurde nichts gesendet.' : 'Bitte Telefonnummer oder E-Mail-Adresse eintragen.';
+  const f = $('#reply'), v = f.value.trim(); f.setAttribute('aria-invalid', !v);
+  $('#ok').textContent = v ? 'Vorschau: Hier würde Ihre Anfrage an das RÜB-Team gehen. Es wurde nichts gesendet.' : 'Tragen Sie Ihre Telefonnummer oder E-Mail-Adresse ein, dann rufen wir Sie zurück.';
+  if (!v) f.focus();
 });
 
 const N = 5;
@@ -307,10 +315,8 @@ const setPause = v => { paused = v; pauseBtn.setAttribute('aria-pressed', v); pa
 pauseBtn.addEventListener('click', () => setPause(!paused));
 if (reduce) setPause(true);
 const bef = $('#before');
-const hold = v => e => { e.preventDefault(); holdBefore = v; bef.textContent = v ? 'Nachher zeigen' : 'Vorher zeigen'; };
-bef.addEventListener('pointerdown', hold(true)); ['pointerup', 'pointerleave', 'pointercancel'].forEach(x => bef.addEventListener(x, hold(false)));
-bef.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') hold(true)(e); });
-bef.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') hold(false)(e); });
+bef.addEventListener('click', () => { holdBefore = !holdBefore; bef.setAttribute('aria-pressed', holdBefore); bef.textContent = holdBefore ? 'Nachher zeigen' : 'Vorher zeigen'; });
+addEventListener('scroll', () => { if (holdBefore && prog() < .78) bef.click(); }, { passive: true });
 
 const meter = $('#m'), meterL = $('#ml'), hint = $('#hint'), sky = $('#sky');
 const cls = v => v < 30 ? 'A+' : v < 50 ? 'A' : v < 75 ? 'B' : v < 100 ? 'C' : v < 130 ? 'D' : v < 160 ? 'E' : v < 200 ? 'F' : v < 250 ? 'G' : 'H';
@@ -321,7 +327,7 @@ const mix = (a, b, t) => a + (b - a) * t;
 function hud(s) {
   setScene(Math.min(N - 1, Math.floor(s)));
   const e = mix(mix(mix(245, 168, ease(seg(s, 2, 2.9))), 58, ease(seg(s, 3, 3.9))), 46, ease(seg(s, 4, 4.8)));
-  meter.textContent = Math.round(e); meterL.textContent = 'kWh/m² im Jahr · Klasse ' + cls(e);
+  meter.textContent = Math.round(e); meterL.textContent = 'kWh/m² im Jahr · Klasse\u00a0' + cls(e);
   hint.style.opacity = s > .05 ? 0 : 1;
 }
 function textOnly() { const f = () => hud(prog() * N * .9999); addEventListener('scroll', f, { passive: true }); f(); }
@@ -516,7 +522,7 @@ function gl() {
     [2, 3, [2.5, PL + FH + .3, 1.5], 'Bad: neue Wasserleitung'],
     [2, 3, [4.6, PL + FH + 2.4, 3.6], 'Elektrik neu verlegt'],
     [2, 3, [-6.9, 1.2, -2], 'Wärmepumpe statt Öl'],
-    [3, 4, [-W / 2 - INS, PL + 3.6, -3], '14 cm Dämmung'],
+    [3, 4, [-W / 2 - INS, PL + 3.6, -3], '14\u00a0cm Dämmung'],
     [3, 4, [3, PL + 1.3, D / 2 + INS], 'Dreifachverglasung'],
     [3, 4, [0, H + RH * .55, 2.2], 'Solardach'],
     [4, 5.2, [WGX1, WGH + .2, 1.6], 'Wintergarten'],
@@ -604,7 +610,10 @@ function gl() {
       if (k <= 0) { t.el.style.opacity = 0; return; }
       tv.copy(t.p).applyMatrix4(house.matrixWorld).project(cam);
       const x = (tv.x * .5 + .5) * vw, y = (-tv.y * .5 + .5) * vh;
-      t.el.style.transform = `translate(${x - 4.5}px,${y - 12}px)`; t.el.style.opacity = tv.z < 1 ? k : 0;
+      const w = t.w || (t.w = t.el.offsetWidth), flip = x + w > vw - 12;
+      t.el.classList.toggle('flip', flip);
+      t.el.style.transform = `translate(${flip ? x - w + 4.5 : x - 4.5}px,${y - 12}px)`;
+      t.el.style.opacity = tv.z < 1 && x > 8 && x < vw - 8 && y > 70 ? k : 0;
     });
     R.render(S, cam);
   }
