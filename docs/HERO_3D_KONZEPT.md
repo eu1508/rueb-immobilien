@@ -1,6 +1,6 @@
-# Konzept: 3D-Hero „Vom Grundriss zum Zuhause“
+# Konzept: 3D-Hero „Vom Altbau zum modernisierten Haus“
 
-Stand: 19.12.2026 · Status: Konzeptvorschlag, nicht umgesetzt
+Stand: 19.12.2026 · Status: Prototyp gebaut, Live-Einbau wartet auf Freigabe
 
 ## Was wir aus den Referenzen übernehmen (Prinzipien, keine Gestaltung)
 
@@ -14,25 +14,27 @@ Stand: 19.12.2026 · Status: Konzeptvorschlag, nicht umgesetzt
 
 Gemeinsamer Nenner, den wir einhalten: wenige große Szenen, 3D erklärt etwas, keine Dekoeffekte.
 
-## Die Szene
+## Die Szene (Fassung 2, nach Emmas Vorgabe vom 19.12.)
 
-Dunkler Navy-Grund (#112e4f). In der Mitte zeichnet sich ein **Grundriss aus feinen Goldlinien** (#c6a86b), wie eine Bauzeichnung. Beim Scrollen wachsen die Linien in die Höhe: Wände, Geschosse, Dach. Die Flächen füllen sich mit **halbtransparentem Silbergrau** (#c9ced6), wie mattes Glas. Eine dezente Lichtkante in Hellblau setzt Akzente. Der Text bleibt echtes HTML links daneben.
+Ein Altbau verwandelt sich beim Scrollen in ein modernisiertes Haus. Die Statik bleibt, alles andere wird erneuert. Zu jeder Etappe erscheinen die Frage des Käufers, die passenden Partner und Hinweise direkt am 3D-Modell. Unten rechts sinkt der Energiebedarf des Beispielhauses von 245 auf 46 kWh/m² (Klasse G → A, als Beispielwerte gekennzeichnet).
 
-Vier Stationen, passend zum Soll-Slider der Übergabe:
+| Etappe | Bild im Modell | Frage / Text | Partner |
+|---|---|---|---|
+| Kaufen? | Altbau mit porösem Ziegeldach, kleinen Sprossenfenstern, fleckigem Putz, Schornstein | „Lohnt sich das alte Haus?“ | Bewertung, Finanzierung |
+| Statik | Röntgenblick: Putz wird durchsichtig, Tragwerk, Decken, Balken und Fundament leuchten golden | „Was trägt, bleibt.“ | Statiker, Maurer |
+| Technik | Wasserleitungen (blau) und Elektrik (gold) wachsen durchs Haus, Wärmepumpe erscheint, Schornstein verschwindet | „Wasser, Strom und Wärme, neu von innen.“ | Sanitär, Elektro, Heizung |
+| Hülle | Dämmung wächst von unten über das alte Mauerwerk, große Fenster, Holzverkleidung, neues Dach mit Solarmodulen | „Neue Hülle, dieselben Mauern.“ | Fassade, Fenster, Dach |
+| Anbau | Wintergarten fährt aus der Seitenwand, Balkon aus der Front, Abendlicht, Fenster leuchten warm | „Und zum Garten hin ein Wintergarten.“ | Schreiner, Garten |
 
-| Station | Bild im Modell | Text + CTA |
-|---|---|---|
-| 1 Immobilien | Grundriss schließt sich zum Haus, Wert-Skala am Rand steigt | „Was ist Ihre Immobilie wert?“ → Bewerten |
-| 2 Hausservice | Einzelne Räume leuchten nacheinander warm auf | „Wer kümmert sich ums Haus?“ → Handwerker & Service |
-| 3 NOVA | Kamera fährt in einen Raum, ein Objekt (Rahmen/Vitrine) glänzt golden | „Wohin mit Wertvollem?“ → NOVA |
-| 4 Ordner & Versicherung | Haus wird wieder zur Zeichnung, Linien ordnen sich zu Ordnerreitern | „Wo sind Ihre Unterlagen?“ → Ordnerhilfe |
+„Vorher zeigen“ (gedrückt halten) blendet am Ende zurück zum Altbau. So wird der Unterschied direkt sichtbar.
 
-Maus-Effekt (Desktop): Ein weicher Lichtkegel folgt dem Zeiger und legt unter dem Glas die goldene Bauzeichnung frei.
+Prototyp: `prototypes/hero-3d/index.html` (eigenständige Seite, ohne Eingriff in die Live-Seite).
 
 ## Technik
 
 - **three.js als ES-Modul, selbst gehostet** (kein CDN, wegen DSGVO und Ausfallsicherheit).
-- **Geometrie prozedural** aus einem einfachen Grundriss-JSON (Linien + Extrusion). Kein schweres 3D-Modell, kein Lizenzthema bei Assets.
+- **Geometrie und Texturen prozedural** im Code erzeugt (Putz, Ziegel, Holz). Kein 3D-Modell, keine Fremdbilder, kein Lizenzthema.
+- Im Prototyp wird three.js 0.160 von jsDelivr mit SRI-Hash geladen; für die Live-Seite selbst hosten.
 - **Budget:** ≤ 150 KB JS gzip, ≤ 1 Draw-Pass mit Linien + 1 mit Flächen, Geräte-Pixelverhältnis auf 1,5 gedeckelt.
 - **Ladezeit:** Ein statisches WebP-Standbild der Endszene ist das LCP-Element. Das Canvas startet erst per `IntersectionObserver` und `requestIdleCallback` und blendet sich darüber ein.
 - **Rückfallebenen:** `prefers-reduced-motion` → nur Standbild und Text. Kein WebGL oder schwaches Gerät (Probe beim Start) → Standbild + leichter CSS-Parallax. Mobil: Szenen wechseln per Tippen statt per Scrollbindung, 30 fps.
@@ -44,5 +46,5 @@ Die Startseite wird vom Plugin *RÜB Premium V6* gerendert (siehe PROJECT_STATUS
 
 ## Nächste Schritte
 
-1. Klickbarer Prototyp als eigenständige HTML-Seite (ohne Produktionseingriff) zur Abstimmung von Tempo, Farben und Stationen.
+1. ~~Klickbarer Prototyp~~ erledigt; Abstimmung von Tempo, Texten und Etappen mit Emma.
 2. Nach Freigabe: Plugin auf Staging, Lighthouse-Messung mobil (Ziel LCP < 2,5 s, CLS < 0,1), dann Freigabe für live.
